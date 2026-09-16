@@ -1,5 +1,5 @@
-<?php
-require_once __DIR__ . '/../config/config.php';
+﻿<?php
+require_once dirname(__DIR__) . '/config/database.php';
 
 // Solo admins pueden entrar
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {

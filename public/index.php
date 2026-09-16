@@ -1,5 +1,7 @@
-<?php
-require_once __DIR__ . '/../config/config.php';
+﻿ <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+require_once dirname(__DIR__) . '/config/database.php';
 
 // Si es admin, mandarlo a su panel
 if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') {
@@ -963,37 +965,8 @@ if (isset($_SESSION['rol'])) {
             </button>
         </div>
 
-        <!-- PASO 3: Confirmación -->
-        <div id="paso-confirmacion" class="px-6 py-8 hidden text-center">
-            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="fas fa-check-circle text-green-500 text-4xl"></i>
-            </div>
-            <h3 class="serif text-2xl font-bold text-gray-800 mb-2">¡Pago exitoso!</h3>
-            <p class="text-gray-500 text-sm mb-5">Tu pedido ha sido confirmado y está siendo procesado.</p>
-
-            <div class="bg-[#fdf8f5] rounded-xl p-4 text-left space-y-2 mb-6">
-                <div class="flex justify-between text-sm">
-                    <span class="text-gray-500">Referencia</span>
-                    <span class="font-bold text-[#4b3621]" id="conf-referencia"></span>
-                </div>
-                <div class="flex justify-between text-sm">
-                    <span class="text-gray-500">Método</span>
-                    <span class="font-semibold" id="conf-metodo"></span>
-                </div>
-                <div class="flex justify-between text-sm">
-                    <span class="text-gray-500">Total pagado</span>
-                    <span class="font-bold text-green-600" id="conf-total"></span>
-                </div>
-                <div class="flex justify-between text-sm">
-                    <span class="text-gray-500">Estado</span>
-                    <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">Confirmado</span>
-                </div>
-            </div>
-
-            <button onclick="finalizarYCerrar()" class="w-full bg-[#4b3621] text-white py-3 rounded-xl font-semibold hover:bg-[#3b2512] transition-colors">
-                <i class="fas fa-store mr-2"></i>Volver a la tienda
-            </button>
-        </div>
+        <!-- PASO 3: Confirmación — el recibo POS se genera dinámicamente desde pago.js -->
+        <div id="paso-confirmacion" class="hidden overflow-y-auto" style="max-height:70vh"></div>
 
     </div>
 </div>
@@ -1009,7 +982,7 @@ if (isset($_SESSION['rol'])) {
 <script src="js/pago.js"></script>
 <script src="js/resenas.js"></script>
 <script src="js/historial.js"></script>
-<script src="js/chatia.js"></script>
+<script src="js/asistente.js"></script>
 <script>
 // Cerrar historial al hacer clic en el fondo
 document.getElementById('modal-historial').addEventListener('click', function(e) {
