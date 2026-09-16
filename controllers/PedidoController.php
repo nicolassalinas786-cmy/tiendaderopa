@@ -1,9 +1,9 @@
-<?php
+﻿<?php
 // ============================================================
 // controllers/PedidoController.php
 // Controlador de Pedidos — Tienda Salinas
 // ============================================================
-require_once __DIR__ . '/../config/config.php';
+require_once dirname(__DIR__) . '/config/database.php';
 require_once __DIR__ . '/../models/Pedido.php';
 
 class PedidoController {
