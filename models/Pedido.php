@@ -1,8 +1,8 @@
-<?php
+﻿<?php
 // ============================================================
 // models/Pedido.php — adaptado a nueva BD
 // ============================================================
-require_once __DIR__ . '/../config/database.php';
+require_once dirname(__DIR__) . '/config/database.php';
 
 class Pedido {
     private $conn;
