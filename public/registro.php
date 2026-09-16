@@ -1,5 +1,7 @@
-<?php
-require_once __DIR__ . '/../config/config.php';
+﻿<?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+require_once dirname(__DIR__) . '/config/database.php';
 
 // Si ya hay sesión activa, redirigir según rol
 if (isset($_SESSION['rol'])) {

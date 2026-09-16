@@ -1,9 +1,9 @@
-<?php
+﻿<?php
 // ============================================================
 // public/login.php
 // Página de inicio de sesión — Tienda Salinas
 // ============================================================
-require_once __DIR__ . '/../config/config.php';
+require_once dirname(__DIR__) . '/config/database.php';
 
 // Si ya hay sesión activa, redirigir
 if (estaAutenticado()) {
