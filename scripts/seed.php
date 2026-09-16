@@ -1,10 +1,10 @@
-<?php
+﻿<?php
 // ============================================================
 // scrits/seed.php
 // Script para poblar la base de datos con datos de prueba
 // Ejecutar UNA sola vez: php scrits/seed.php
 // ============================================================
-require_once __DIR__ . '/../config/database.php';
+require_once dirname(__DIR__) . '/config/database.php';
 
 echo "🌱 Iniciando seed de la base de datos Salinas...\n\n";
 
